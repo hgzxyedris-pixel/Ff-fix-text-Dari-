@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Free Fire Dari Text Reshaper</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:40px;
+}
+
+textarea{
+width:80%;
+height:120px;
+font-size:20px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+font-size:18px;
+}
+
+#output{
+margin-top:20px;
+font-size:28px;
+background:#222;
+padding:15px;
+}
+
+.watermark{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+color:rgba(255,255,255,0.05);
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="watermark">Mr Zadani</div>
+
+<h1>Dari / Persian Bio Reshaper</h1>
+
+<textarea id="input"></textarea>
+<br>
+
+<button onclick="convert()">Convert</button>
+<button onclick="copy()">Copy</button>
+
+<div id="output"></div>
+
+<script>
+
+function convert(){
+
+let text=document.getElementById("input").value.trim()
+
+let words=text.split(" ").reverse()
+
+let reversed=words.join(" ")
+
+let shaped=reversed.normalize("NFKC")
+
+document.getElementById("output").innerText=shaped
+
+}
+
+function copy(){
+
+let text=document.getElementById("output").innerText
+navigator.clipboard.writeText(text)
+
+alert("Copied!")
+
+}
+
+</script>
+
+</body>
+</html>
